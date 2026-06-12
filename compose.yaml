@@ -1,0 +1,36 @@
+name: ocr-web-api
+
+services:
+  ocr-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ocr-web-api:0.1.0
+    container_name: ocr-web-api
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      SERVER_PORT: "8080"
+      OCR_MODELS_DIR: /app/models
+      OCR_OUTPUT_DIR: /app/ocr-output
+      OCR_DETECTOR_USE_GPU: "false"
+      OCR_DETECTOR_GPU_DEVICE_ID: "0"
+      OCR_DEFAULT_DET_THRESH: "0.3"
+      OCR_DEFAULT_BOX_THRESH: "0.6"
+      OCR_DEFAULT_UNCLIP_RATIO: "1.6"
+      OCR_DEFAULT_REC_SCORE_THRESH: "0.0"
+      OCR_DEFAULT_MAX_SIDE_LEN: "960"
+      JAVA_OPTS: "-Xms256m -Xmx2g"
+    volumes:
+      # Fedora/SELinux note:
+      #   :Z relabels the bind mount for a private container label.
+      #   This works well with Podman rootless and Docker on SELinux-enabled Linux.
+      - ./models:/app/models:ro,Z
+      - ./ocr-output:/app/ocr-output:Z
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/actuator/health >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      retries: 3

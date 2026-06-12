@@ -1,0 +1,41 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ocr-web-api
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+  api-docs:
+    path: /v3/api-docs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+ocr:
+  # Put your ONNX/YML files here:
+  # PP-OCRv5_server_det_infer.onnx
+  # PP-OCRv5_server_rec_infer.onnx
+  # PP-OCRv5_server_rec_infer.yml
+  models-dir: ./models
+  output-dir: ./ocr-output
+  detector-use-gpu: false
+  detector-gpu-device-id: 0
+  default-det-thresh: 0.3
+  default-box-thresh: 0.6
+  default-unclip-ratio: 1.6
+  default-rec-score-thresh: 0.0
+  default-max-side-len: 960

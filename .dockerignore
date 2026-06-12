@@ -1,0 +1,12 @@
+target/
+.git/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+ocr-output/
+models/*.onnx
+models/**/*.onnx
+*.log
+*.tmp
