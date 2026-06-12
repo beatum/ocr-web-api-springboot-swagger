@@ -1,12 +1,15 @@
 package io.github.beatum.ocr.models;
 
-import io.github.beatum.ocr.postprocess.CTCDecoder;
-import io.github.beatum.ocr.utils.OCRUtils;
-import org.opencv.core.*;
-import org.opencv.imgproc.Imgproc;
-
 import java.nio.file.Path;
 import java.util.List;
+
+import org.opencv.core.Core;
+import org.opencv.core.Mat;
+import org.opencv.core.Size;
+import org.opencv.imgproc.Imgproc;
+
+import io.github.beatum.ocr.postprocess.CTCDecoder;
+import io.github.beatum.ocr.utils.OCRUtils;
 
 public class TextRecognizer extends ONNXRuntimeModel {
     private final List<String> characterList;
